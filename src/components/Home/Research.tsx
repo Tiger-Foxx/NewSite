@@ -1,10 +1,13 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Wifi } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 
-// The two families of signal traces open into an eye around the receiver.
+// One SVG unit is one pixel of the sprite. Mirror the upper lid around row 25.
+const lid = 'M9 25h3v-2h3v-2h3v-2h3v-2h3v-2h4v-2h5v-1h14v1h5v2h4v2h3v2h3v2h3v2h3v2h3';
+const iris = 'M36 13h8v1h2v1h2v2h2v2h1v2h1v8h-1v2h-1v2h-2v2h-2v1h-2v1h-8v-1h-2v-1h-2v-2h-2v-2h-1v-2h-1v-8h1v-2h1v-2h2v-2h2v-1h2z';
 const SignalEye = memo(function SignalEye() {
+    const aperture = useId();
     const field = useRef<SVGSVGElement>(null);
     const reduced = useReducedMotion();
 
@@ -24,8 +27,8 @@ const SignalEye = memo(function SignalEye() {
             const dx = pointer.clientX - rect.left - rect.width / 2;
             const dy = pointer.clientY - rect.top - rect.height / 2;
             const distance = Math.hypot(dx, dy, rect.width * 0.28);
-            eye.style.setProperty('--look-x', `${54 * dx / distance}px`);
-            eye.style.setProperty('--look-y', `${25 * dy / distance}px`);
+            eye.style.setProperty('--look-x', `${Math.round(7 * dx / distance)}px`);
+            eye.style.setProperty('--look-y', `${Math.round(3 * dy / distance)}px`);
         };
         const schedule = () => {
             if (pointer && !frame) frame = requestAnimationFrame(update);
@@ -52,28 +55,31 @@ const SignalEye = memo(function SignalEye() {
     }, [reduced]);
 
     return (
-        <svg ref={field} viewBox="0 0 640 400" fill="none" aria-hidden="true" className="wave-field">
-            <g className="eyelids" stroke="currentColor" strokeWidth="1.45">
-                {Array.from({ length: 38 }, (_, index) => {
-                    const t = index / 37;
-                    const edge = 184 - t * 80;
-                    const crest = 65 - t * 60;
-                    const bend = 325 - t * 320;
-                    const path = `M0 ${edge} C125 ${bend} 170 ${crest} 320 ${crest} S515 ${bend} 640 ${edge}`;
-                    return (
-                        <g key={index} opacity={1 - t ** 1.65}>
-                            <path d={path} />
-                            <path d={path} transform="translate(0 400) scale(1 -1)" />
-                        </g>
-                    );
-                })}
-            </g>
+        <svg ref={field} viewBox="0 0 80 50" fill="none" shapeRendering="crispEdges" aria-hidden="true" className="wave-field">
+            <defs>
+                <clipPath id={aperture}>
+                    <path d={lid} />
+                    <path d={lid} transform="translate(0 50) scale(1 -1)" />
+                </clipPath>
+            </defs>
             <g className="eyelids">
-                <g className="iris">
-                    <circle cx="320" cy="200" r="95" stroke="currentColor" strokeWidth="2" />
-                    <circle cx="320" cy="200" r="73" stroke="currentColor" strokeWidth="33" strokeDasharray="1.45 2.65" />
-                    <circle cx="320" cy="200" r="52" className="fill-stone-950 dark:fill-stone-100" />
-                    <Wifi x={289} y={169} width={62} height={62} className="text-white dark:text-black" />
+                {/* Signal echoes and the two stepped halves of the eye. */}
+                {[false, true].map(lower => (
+                    <g key={String(lower)} transform={lower ? 'translate(0 50) scale(1 -1)' : undefined}>
+                        <path d={lid} transform="translate(0 -8)" stroke="currentColor" opacity=".45" />
+                        <path d={lid} transform="translate(0 -5)" stroke="currentColor" />
+                        <path d={lid} fill="#ffefcf" stroke="#291a19" strokeWidth="5" />
+                        <path d={lid} stroke="#ff701d" strokeWidth="3" />
+                    </g>
+                ))}
+                <g clipPath={`url(#${aperture})`}>
+                    <g className="iris">
+                        <path d={iris} fill="#ff831e" stroke="#291a19" strokeWidth="1.5" />
+                        <path d="M31 29h2v2h3v2h8v-2h3v-2h2v2h-1v2h-2v1h-2v2h-8v-2h-2v-1h-2v-2h-1z" fill="#ffca55" />
+                        <path d="M36 16h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1v-8h1v-2h2v-2h2z" fill="#211915" />
+                        <path fill="white" d="M31 17h4v4h-4zM35 21h2v2h-2zM46 30h2v2h-2z" />
+                        <path fill="#fff5df" d="M37 20h6v1h2v1h1v2h-2v-1h-2v-1h-4v1h-2v1h-2v-2h1v-1h2zM38 24h4v1h2v2h-2v-1h-4v1h-2v-2h2zM39 28h2v2h-2z" />
+                    </g>
                 </g>
             </g>
         </svg>

@@ -274,12 +274,12 @@
     }
     .iris {
         transform: translate(var(--look-x, 0), var(--look-y, 0));
-        transition: transform 160ms ease-out;
+        transition: transform 100ms steps(3);
     }
     @media (prefers-reduced-motion: no-preference) {
         .eyelids {
             transform-origin: center;
-            animation: blink 11s ease-in-out infinite;
+            animation: blink 11s steps(5) infinite;
         }
         .wave-field:active .eyelids {
             animation: none;
