@@ -6,6 +6,7 @@ import { trackingService } from './services/tracking';
 
 
 // Composants partagés
+import { ScrollFox } from './components/layout/ScrollFox';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -47,6 +48,7 @@ const App: React.FC = () => {
                 <ImageViewerProvider>
                     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
                         <Header />
+                        <ScrollFox />
 
                         <MotionConfig reducedMotion="user">
                             <motion.div

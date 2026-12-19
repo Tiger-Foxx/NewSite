@@ -9,6 +9,8 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #928b84 transparent;
         color-scheme: light;
     }
     html.dark {
@@ -123,8 +125,19 @@
         background: linear-gradient(110deg, #10100fd4 24%, transparent 85%),
                     radial-gradient(ellipse at 75% 48%, #f9893024, transparent 40%);
     }
+    .engineering-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .5rem 2rem;
+    }
+    .engineering-heading .aside-note {
+        max-width: 13em;
+        font-size: clamp(1.3rem, 1.75vw, 1.75rem);
+        margin: .4rem 0;
+    }
     .engineering-title {
-        font-size: clamp(2.2rem, 4.7vw, 4.7rem);
+        font-size: clamp(2.2rem, 4vw, 4rem);
         text-wrap: balance;
     }
     .aside-note {
@@ -135,6 +148,25 @@
         margin-block: 1rem;
     }
     .dark .aside-note, .dark .signature { color: #ff833e; }
+    .scroll-fox {
+        filter: drop-shadow(0 1px 1px #0003);
+    }
+    .returning svg { transform: scaleX(-1); }
+    .fox-tail {
+        transform-origin: 11px 11px;
+        animation: wag 2.6s ease-in-out infinite alternate;
+    }
+    .running .fox-tail { animation-duration: .28s; }
+    .running .fox-paws { animation: trot .28s steps(2) infinite alternate; }
+    .running .rear { animation-direction: alternate-reverse; }
+    @keyframes wag {
+        from { transform: rotate(-12deg); }
+        to { transform: rotate(12deg); }
+    }
+    @keyframes trot {
+        from { transform: translate(-2px, -1px); }
+        to { transform: translate(2px, 0); }
+    }
     .hero {
         display: grid;
         min-height: 100svh;
@@ -212,6 +244,34 @@
         font-size: .92rem;
         padding-block: 1rem 1.5rem;
     }
+    .research {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
+    }
+    .research::before, .research::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        --source: 72% 50%;
+        mask-image: radial-gradient(ellipse 42% 72% at var(--source), black, transparent);
+    }
+    .research::before {
+        background: radial-gradient(circle, #ff781824, transparent 57%) 72% 50% / 50% 100% no-repeat,
+                    radial-gradient(currentColor .8px, transparent 1px) 50% 50% / 15px 15px;
+        opacity: .18;
+    }
+    .research::after {
+        background: repeating-radial-gradient(circle at var(--source), transparent 0 52px, #ff791f30 53px, transparent 54px 58px);
+    }
+    @media (max-width: 767px) {
+        .research::before, .research::after {
+            --source: 50% 83%;
+            mask-image: radial-gradient(ellipse 85% 22% at var(--source), black, transparent);
+        }
+    }
     .wave-field {
         width: 100%;
         color: #ff701d;
@@ -222,10 +282,21 @@
         transition: transform 160ms ease-out;
     }
     @media (prefers-reduced-motion: no-preference) {
-        .wave-field:active .iris {
-            transform: scaleY(.08);
+        .eyelids {
             transform-origin: center;
+            animation: blink 11s ease-in-out infinite;
         }
+        .wave-field:active .eyelids {
+            animation: none;
+            transform: scaleY(.035);
+        }
+    }
+    @keyframes blink {
+        0%, 32%, 34.6%, 86%, 88.4%, 90%, 92%, 100% { transform: scaleY(1); }
+        33.2%, 87%, 91% { transform: scaleY(.025); }
+    }
+    @media (min-width: 768px) and (max-width: 940px) {
+        .site-nav { gap: 1.25rem; font-size: .88rem; }
     }
     @media (max-width: 1023px) {
         .frame { width: 89%; }

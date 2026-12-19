@@ -30,9 +30,14 @@ export function HeroSection() {
                     <span className="signature">aka Fox</span>
                 </h1>
                 <p>Ingénieur et doctorant‑chercheur en&nbsp;informatique&nbsp;
-                    <a href="https://commons.wikimedia.org/wiki/File:Tux.png" title="Tux, par Larry Ewing (lewing@isc.tamu.edu) avec GIMP">
-                        <img src={tux} alt="Tux, mascotte de Linux" className="tux" />
-                    </a>
+                    <span className="inline-flex items-center gap-1.5 align-middle">
+                        <a href="https://commons.wikimedia.org/wiki/File:Tux.png" title="Tux, par Larry Ewing (lewing@isc.tamu.edu) avec GIMP">
+                            <img src={tux} alt="Tux, mascotte de Linux" className="tux" />
+                        </a>
+                        <Link to="/about" title="Mon doctorat au LIX">
+                            <img src="/logo-lIX.png" alt="LIX, École polytechnique" className="h-[1.65em] w-auto dark:bg-white dark:rounded-sm" />
+                        </Link>
+                    </span>
                 </p>
                 <div className="flex items-center gap-6 sm:gap-9">
                     <a className="action" href="#recherche">Mes travaux <ArrowDown size={18} /></a>

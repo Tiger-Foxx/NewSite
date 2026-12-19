@@ -1,4 +1,4 @@
-import { memo, useRef, type PointerEvent } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Wifi } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
@@ -8,22 +8,52 @@ const SignalEye = memo(function SignalEye() {
     const field = useRef<SVGSVGElement>(null);
     const reduced = useReducedMotion();
 
-    function lookAt(event: PointerEvent<SVGSVGElement>) {
-        const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - left) / width - 0.5;
-        const y = (event.clientY - top) / height - 0.5;
-        field.current?.style.setProperty('--look-x', `${x * 100}px`);
-        field.current?.style.setProperty('--look-y', `${y * 34}px`);
-    }
+    useEffect(() => {
+        const eye = field.current;
+        if (!eye || reduced) return;
+
+        let pointer: PointerEvent | undefined;
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            if (!pointer) return;
+            const rect = eye.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+            // Limit the gaze to an ellipse, even when the cursor is far away.
+            const dx = pointer.clientX - rect.left - rect.width / 2;
+            const dy = pointer.clientY - rect.top - rect.height / 2;
+            const distance = Math.hypot(dx, dy, rect.width * 0.28);
+            eye.style.setProperty('--look-x', `${54 * dx / distance}px`);
+            eye.style.setProperty('--look-y', `${25 * dy / distance}px`);
+        };
+        const schedule = () => {
+            if (pointer && !frame) frame = requestAnimationFrame(update);
+        };
+        const follow = (event: PointerEvent) => {
+            pointer = event;
+            schedule();
+        };
+        const reset = () => {
+            pointer = undefined;
+            eye.style.removeProperty('--look-x');
+            eye.style.removeProperty('--look-y');
+        };
+        window.addEventListener('pointermove', follow);
+        window.addEventListener('scroll', schedule, { passive: true });
+        document.addEventListener('pointerleave', reset);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener('pointermove', follow);
+            window.removeEventListener('scroll', schedule);
+            document.removeEventListener('pointerleave', reset);
+            reset();
+        };
+    }, [reduced]);
 
     return (
-        <svg ref={field} viewBox="0 0 640 400" fill="none" aria-hidden="true" className="wave-field"
-            onPointerMove={reduced ? undefined : lookAt}
-            onPointerLeave={() => {
-                field.current?.style.removeProperty('--look-x');
-                field.current?.style.removeProperty('--look-y');
-            }}>
-            <g stroke="currentColor" strokeWidth="1.45">
+        <svg ref={field} viewBox="0 0 640 400" fill="none" aria-hidden="true" className="wave-field">
+            <g className="eyelids" stroke="currentColor" strokeWidth="1.45">
                 {Array.from({ length: 38 }, (_, index) => {
                     const t = index / 37;
                     const edge = 184 - t * 80;
@@ -38,11 +68,13 @@ const SignalEye = memo(function SignalEye() {
                     );
                 })}
             </g>
-            <g className="iris">
-                <circle cx="320" cy="200" r="95" stroke="currentColor" strokeWidth="2" />
-                <circle cx="320" cy="200" r="73" stroke="currentColor" strokeWidth="33" strokeDasharray="1.45 2.65" />
-                <circle cx="320" cy="200" r="52" className="fill-stone-950 dark:fill-stone-100" />
-                <Wifi x={289} y={169} width={62} height={62} className="text-white dark:text-black" />
+            <g className="eyelids">
+                <g className="iris">
+                    <circle cx="320" cy="200" r="95" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="320" cy="200" r="73" stroke="currentColor" strokeWidth="33" strokeDasharray="1.45 2.65" />
+                    <circle cx="320" cy="200" r="52" className="fill-stone-950 dark:fill-stone-100" />
+                    <Wifi x={289} y={169} width={62} height={62} className="text-white dark:text-black" />
+                </g>
             </g>
         </svg>
     );
@@ -50,7 +82,7 @@ const SignalEye = memo(function SignalEye() {
 
 export function Research({ onProjectsPage = false }: { onProjectsPage?: boolean }) {
     return (
-        <section id="recherche" className="bg-white dark:bg-[#181714] scroll-mt-20">
+        <section id="recherche" className="research bg-white dark:bg-[#181714] scroll-mt-20">
             <div className="frame grid md:grid-cols-2 items-center gap-6 md:gap-12 py-16 lg:py-24">
                 <div>
                     <p className="eyebrow text-stone-600 dark:text-stone-300">Dernier projet en date</p>

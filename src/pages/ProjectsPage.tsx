@@ -1,3 +1,4 @@
+import { EngineeringTitle } from '../components/EngineeringTitle';
 import { useEffect, useState } from 'react';
 import { Grid2X2, List } from 'lucide-react';
 import { useCatalog, topics } from '../hooks/useCatalog';
@@ -45,7 +46,7 @@ export function ProjectsPage() {
             {research && <Research onProjectsPage />}
             <div className="frame py-16">
                 {filtered.length > 0 && (
-                    <h2 className="display engineering-title mb-10">Quelques projets d’ingénierie<span className="accent">.</span></h2>
+                    <div className="mb-10"><EngineeringTitle /></div>
                 )}
                 {status === 'loading' && <p role="status">Chargement des projets…</p>}
                 {status === 'error' && <button className="text-link cursor-pointer" onClick={retry}>Réessayer de charger les projets</button>}
