@@ -19,9 +19,9 @@ export default defineConfig({
         "robots.txt",
       ],
       manifest: {
-        name: "Fox Engineering - Computer Engineering Scientist",
+        name: "Arthur Donfack (Fox) — Doctorant au LIX",
         short_name: "Fox",
-        description: "Service d'ingénierie informatique spécialisé en développement web, mobile, desktop et cybersécurité.",
+        description: "Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog.",
         theme_color: "#000000",
         background_color: "#ffffff",
         display: "standalone",
@@ -35,7 +35,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}"],
+        globIgnores: ["me.png"],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 5 MB
         navigateFallback: "/index.html",
         runtimeCaching: [

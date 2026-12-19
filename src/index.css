@@ -1,49 +1,206 @@
-/* src/index.css */
-/*@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');*/
-
-/* src/index.css */
-/*@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');*/
-
-
-
-/*@tailwind base;*/
-/*@tailwind components;*/
-/*@tailwind utilities;*/
-
 @import "tailwindcss";
 
-/* Styles de base minimalistes */
+@theme {
+    --font-sans: "DM Sans Variable", sans-serif;
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
     }
-
     body {
-        @apply font-sans text-black dark:text-white bg-white dark:bg-black antialiased;
-        font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+        @apply font-sans text-[#161513] dark:text-[#faf9f6] bg-white dark:bg-black antialiased;
     }
-
     ::selection {
-        @apply bg-black text-white dark:bg-white dark:text-black;
+        background: #ffb679;
+        color: #141311;
+    }
+    :focus-visible {
+        outline: 3px solid #ed6b19;
+        outline-offset: 5px;
     }
 }
 
-/* Classe utilitaire de transition */
-.transition-all {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 300ms;
-}
-
-.animate-pulse-slow {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
+@layer components {
+    .paper {
+        @apply bg-[#faf9f6] dark:bg-[#10100f];
     }
-    50% {
-        opacity: .5;
+    .frame {
+        width: min(86%, 1360px);
+        margin-inline: auto;
     }
+    .section-space {
+        padding-block: clamp(4rem, 8vw, 8rem);
+    }
+    .accent {
+        color: #ff6817;
+    }
+    .display {
+        font-size: clamp(2.6rem, 5.4vw, 5.5rem);
+        letter-spacing: -0.07em;
+        font-weight: 720;
+        line-height: 1;
+    }
+    .contact-field {
+        @apply block w-full border-b border-current/30 py-2 text-xl focus:border-orange-500 focus:outline-none;
+    }
+    .eyebrow {
+        @apply text-xs uppercase tracking-[.16em] font-bold;
+    }
+    .text-link, .action {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        font-weight: 600;
+        transition: color .25s, background-color .25s;
+    }
+    .action {
+        @apply bg-[#161513] text-white dark:bg-[#faf9f6] dark:text-black rounded-full;
+        padding: 1.05rem 1.6rem;
+        gap: 1rem;
+    }
+    .action:hover {
+        background-color: #ff791f;
+        color: black;
+    }
+    .text-link:hover, .site-nav a:hover {
+        @apply text-[#be4800] dark:text-orange-400;
+    }
+    .site-nav {
+        gap: clamp(2rem, 3.3vw, 3.6rem);
+        font-weight: 550;
+        font-size: .97rem;
+    }
+    .site-nav a {
+        position: relative;
+    }
+    .site-nav .current::after {
+        content: "";
+        position: absolute;
+        background: #ff6817;
+        border-radius: 50%;
+        width: .42rem;
+        height: .42rem;
+        top: calc(50% - .21rem);
+        left: -.85rem;
+    }
+    .hero {
+        display: grid;
+        min-height: 100svh;
+        padding-top: 6rem;
+        grid-template-columns: 52% 48%;
+        grid-template-rows: 1fr auto;
+        align-items: center;
+    }
+    .intro {
+        z-index: 1;
+        padding-block: clamp(1.75rem, 5svh, 4rem);
+    }
+    .intro h1 {
+        font-size: min(11vw, 11rem);
+        line-height: .86;
+        font-weight: 760;
+        letter-spacing: -.065em;
+        margin-left: -.045em;
+    }
+    .signature {
+        display: inline-block;
+        vertical-align: top;
+        color: #f36616;
+        font: 600 .295em/1 "Caveat", cursive;
+        letter-spacing: -.05em;
+        transform: rotate(-12deg) translate(.23em, .44em);
+        white-space: nowrap;
+    }
+    .intro p {
+        max-width: 23em;
+        text-wrap: balance;
+        font-size: clamp(1.05rem, 1.45vw, 1.5rem);
+        line-height: 1.55;
+        letter-spacing: -.025em;
+        margin: 2.3rem 0 2rem;
+        @apply text-stone-700 dark:text-stone-300;
+    }
+    .intro strong {
+        color: inherit;
+        font-weight: 750;
+    }
+    .fox-stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: min(114%, 75svh);
+        justify-self: center;
+        margin-left: 6%;
+        aspect-ratio: 1;
+        background: radial-gradient(closest-side, #ff9a301c, transparent 90%);
+    }
+    .zen {
+        position: absolute;
+        width: 66%;
+        pointer-events: none;
+    }
+    .hero-base {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        font-size: .92rem;
+        padding-block: 1rem 1.5rem;
+    }
+    .wave-field {
+        width: 100%;
+        color: #ff8934;
+        mask-image: linear-gradient(90deg, transparent, black 18% 82%, transparent);
+    }
+    @media (max-width: 1023px) {
+        .frame { width: 89%; }
+        .intro { font-size: .9rem; }
+        .action { padding: .95rem 1.2rem; gap: .55rem; }
+    }
+    @media (min-width: 768px) and (max-aspect-ratio: 4/5) {
+        .hero { min-height: 75svh; }
+    }
+    @media (max-width: 767px) {
+        .site-nav {
+            @apply bg-[#faf9f6] dark:bg-[#10100f] absolute inset-x-0 top-full flex-col items-center text-2xl pb-12 pt-6 shadow-lg;
+        }
+        .hero {
+            padding-top: 4.75rem;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto auto;
+            justify-items: center;
+        }
+        .intro {
+            padding: 0 0 1.5rem;
+            text-align: center;
+        }
+        .intro > div { justify-content: center; }
+        .intro h1 {
+            font-size: min(21vw, 7rem);
+            text-align: left;
+            width: fit-content;
+            margin-inline: auto;
+        }
+        .intro p { margin: 1.5rem auto; text-wrap: balance; }
+        .fox-stage {
+            grid-row: 1;
+            width: min(88vw, 39svh, 390px);
+            margin: 0;
+        }
+        .hero-base {
+            gap: 1.2rem;
+            width: 100%;
+            font-size: .85rem;
+            padding-block: .5rem 1rem;
+        }
+    }
+    @media (max-width: 370px) {
+        .intro { font-size: .8rem; }
+        .action { padding-inline: .8rem; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }

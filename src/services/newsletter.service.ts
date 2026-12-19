@@ -8,10 +8,9 @@ const newsletterService = {
     /**
      * S'abonner à la newsletter
      */
-    async subscribe(data: SubscribePayload): Promise<any> {
+    async subscribe(data: SubscribePayload): Promise<{ message?: string }> {
         try {
-            const response = await apiService.post('/api/subscribe/', data);
-            alert("Merci pour votre abonnement à la newsletter !");
+            const response = await apiService.post<{ message?: string }>('/api/subscribe/', data);
             return response.data;
         } catch (error) {
             console.error('Erreur lors de l\'abonnement à la newsletter:', error);

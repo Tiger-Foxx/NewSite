@@ -1,7 +1,7 @@
 ﻿{
-  "name": "Fox - Service d'ingénierie Informatique",
-  "short_name": "Fox Dev",
-  "description": "Service d'ingénierie informatique spécialisé en développement web, mobile, desktop et sécurité informatique.",
+  "name": "Arthur Donfack (Fox) — Doctorant au LIX",
+  "short_name": "Fox",
+  "description": "Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#121212",
@@ -39,7 +39,7 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Page d'accueil de Fox Dev"
+      "label": "Page d'accueil de Fox"
     },
     {
       "src": "/screenshots/1.png",
@@ -53,7 +53,7 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Blog articles Fox Dev"
+      "label": "Blog articles Fox"
     }
   ],
   "related_applications": [

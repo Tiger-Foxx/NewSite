@@ -23,7 +23,7 @@ export function updateMetaTags({
                                    datePublished
                                }: SeoProps): void {
     // Titre de la page
-    document.title = `${title} | Fox - Service d'ingénierie Informatique`;
+    document.title = `${title} | Arthur Donfack (Fox)`;
 
     // Meta description
     let metaDescription = document.querySelector('meta[name="description"]');
@@ -108,7 +108,7 @@ function updateOpenGraphTags({
         { property: 'og:description', content: description },
         { property: 'og:url', content: url },
         { property: 'og:type', content: type },
-        { property: 'og:site_name', content: 'Fox - Service d\'ingénierie Informatique' }
+        { property: 'og:site_name', content: 'Arthur Donfack (Fox)' }
     ];
 
     if (image) {

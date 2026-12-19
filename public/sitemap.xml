@@ -13,8 +13,8 @@
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://site.myfox.tech/assets/images/noise.png</image:loc>
-            <image:title>Fox - Service d'ingénierie Informatique</image:title>
+            <image:loc>https://site.myfox.tech/favicon.png</image:loc>
+            <image:title>Arthur Donfack (Fox)</image:title>
         </image:image>
     </url>
     <url>
@@ -35,7 +35,7 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <image:image>
-            <image:loc>https://site.myfox.tech/assets/images/favicon.png</image:loc>
+            <image:loc>https://site.myfox.tech/favicon.png</image:loc>
             <image:title>Arthur Donfack - Fox</image:title>
         </image:image>
     </url>

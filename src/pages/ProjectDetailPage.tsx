@@ -3,13 +3,18 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useApi } from '../hooks/useApi';
 import { Project } from '../types';
+import { Helmet } from 'react-helmet-async';
 import DOMPurify from 'dompurify';
 
 export const ProjectDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const [project, setProject] = useState<Project | null>(null);
-    const [relatedProjects, setRelatedProjects] = useState<Project[]>([]);
+    const { data: related } = useApi<{ results: Project[] }>({
+        endpoint: project ? `/api/projects/?categorie=${encodeURIComponent(project.categorie)}&limit=3&exclude=${project.id}` : '',
+        loadOnMount: Boolean(project),
+    });
+    const relatedProjects = related?.results.filter(item => item.id !== project?.id) ?? [];
     const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
     // Récupérer le projet par son ID
@@ -31,32 +36,9 @@ export const ProjectDetailPage: React.FC = () => {
     useEffect(() => {
         if (projectData) {
             setProject(projectData);
-            document.title = `${projectData.nom} - Fox Engineering`;
-
-            // Mettre à jour les méta-tags
-            const metaDescription = document.querySelector('meta[name="description"]');
-            if (metaDescription && projectData.description) {
-                metaDescription.setAttribute('content', projectData.description);
-            }
-
-            // Charger des projets liés par catégorie
-            const relatedEndpoint = `/api/projects/?categorie=${projectData.categorie}&limit=3&exclude=${projectData.id}`;
-            fetchRelatedProjects(relatedEndpoint);
+            document.title = `${projectData.nom} — Arthur Donfack (Fox)`;
         }
     }, [projectData]);
-
-    // Fonction pour charger les projets liés
-    const fetchRelatedProjects = async (endpoint: string) => {
-        try {
-            const response = await fetch(endpoint);
-            if (response.ok) {
-                const data = await response.json();
-                setRelatedProjects(data.results || []);
-            }
-        } catch (error) {
-            console.error('Erreur lors du chargement des projets liés:', error);
-        }
-    };
 
     // Gérer les erreurs
     useEffect(() => {
@@ -117,12 +99,15 @@ export const ProjectDetailPage: React.FC = () => {
     }
 
     // Gérer le cas où le projet n'est pas trouvé
-    if (!project && !projectLoading) {
+    if (!project) {
         return null; // La redirection sera gérée par l'effet ci-dessus
     }
 
     return (
         <main className="bg-white dark:bg-black min-h-screen">
+            <Helmet>
+                {project.description && <meta name="description" content={DOMPurify.sanitize(project.description, { ALLOWED_TAGS: [] })} />}
+            </Helmet>
             {project && (
                 <>
                     {/* Header du projet */}
@@ -419,17 +404,17 @@ export const ProjectDetailPage: React.FC = () => {
                     <section className="py-16 bg-black dark:bg-white text-white dark:text-black">
                         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                             <h2 className="text-2xl md:text-3xl font-bold mb-6">
-                                Vous avez un projet similaire ?
+                                Une question sur ce projet ?
                             </h2>
                             <p className="text-lg text-gray-300 dark:text-gray-700 max-w-2xl mx-auto mb-8">
-                                Je peux vous aider à concrétiser votre vision. Contactez-moi pour en discuter.
+                                Tu as testé ce projet ou tu veux en savoir plus sur le code ?
                             </p>
                             <div className="flex flex-col sm:flex-row justify-center gap-4">
                                 <Link
                                     to="/contact"
                                     className="px-8 py-4 bg-white dark:bg-black text-black dark:text-white rounded-lg font-medium hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
                                 >
-                                    Discuter de mon projet
+                                    M’écrire
                                 </Link>
                                 <Link
                                     to="/projects"
