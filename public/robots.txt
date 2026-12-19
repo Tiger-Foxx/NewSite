@@ -1,4 +1,4 @@
-# Fox - Service d'ingénierie Informatique
+# Arthur Donfack (Fox)
 # Règles globales pour tous les robots
 User-agent: *
 Allow: /

@@ -8,7 +8,7 @@ import { apiService } from '../services/api'; // Assurez-vous que le chemin est 
 import { Post, Commentaire, CommentairePayload, PaginatedResponse, SubscribePayload, UnifiedPostItem } from '../types'; // Assurez-vous que le chemin est correct
 import DOMPurify from 'dompurify';
 import Lottie from "lottie-react";
-import foxLoaderAnimation from "@/assets/lotties/fox-loader.json";
+import foxLoaderAnimation from "@/assets/lotties/fox-zen.json";
 import { useImageViewer } from '../context/ImageViewerContext';
 
 export const BlogPostPage: React.FC = () => {
@@ -155,7 +155,7 @@ export const BlogPostPage: React.FC = () => {
         return (
             <div className="flex justify-center items-center min-h-screen bg-white dark:bg-black">
                 <Helmet>
-                    <title>Chargement... - Fox Engineering</title>
+                    <title>Chargement... - Arthur Donfack (Fox)</title>
                     <meta name="robots" content="noindex" />
                 </Helmet>
                 <div className="flex flex-col items-center">
@@ -212,9 +212,9 @@ export const BlogPostPage: React.FC = () => {
     }
 
     // Construction des valeurs pour les métas. S'assurer que `post` est défini.
-    const postTitle = post ? `${post.titre} - Fox Engineering` : "Article - Fox Engineering";
+    const postTitle = post ? `${post.titre} - Arthur Donfack (Fox)` : "Article - Arthur Donfack (Fox)";
 
-    let metaDescriptionContent = "Lisez cet article détaillé sur Fox Engineering.";
+    let metaDescriptionContent = "Un article du blog d’Arthur Donfack.";
     if (post?.description) {
         metaDescriptionContent = post.description;
     } else if (post?.contenuP1) {
@@ -243,12 +243,9 @@ export const BlogPostPage: React.FC = () => {
             "url": "https://site.myfox.tech"
         }],
         "publisher": {
-            "@type": "Organization",
-            "name": "Fox Engineering",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://site.myfox.tech/favicon.png"
-            }
+            "@type": "Person",
+            "name": "Arthur Donfack",
+            "url": siteUrl
         },
         "description": metaDescriptionContent
     } : null;
@@ -266,7 +263,7 @@ export const BlogPostPage: React.FC = () => {
                     <meta property="og:image" content={metaImage} />
                     <meta property="og:url" content={currentPageUrl} />
                     <meta property="og:type" content="article" />
-                    <meta property="og:site_name" content="Fox Engineering" />
+                    <meta property="og:site_name" content="Arthur Donfack (Fox)" />
                     {post.date && <meta property="article:published_time" content={new Date(post.date).toISOString()} />}
                     {post.auteur && <meta property="article:author" content={post.auteur} />}
                     {post.categorie && <meta property="article:section" content={post.categorie} />}
@@ -552,12 +549,12 @@ export const BlogPostPage: React.FC = () => {
                                                     {post.auteur || 'Fox'}
                                                 </h4>
                                                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                                                    Computer Engineering Scientist
+                                                    Doctorant au LIX
                                                 </p>
                                             </div>
                                         </div>
                                         <p className="text-gray-600 dark:text-gray-400 text-sm">
-                                            Passionné par le développement web et la cybersécurité, spécialisé dans la création de solutions innovantes et performantes.
+                                            Je travaille sur l’IA appliquée aux réseaux.
                                         </p>
                                     </div>
 
@@ -626,7 +623,7 @@ export const BlogPostPage: React.FC = () => {
                                     </svg>
                                     <h3 className="text-lg font-medium text-green-400 mb-2">Inscription réussie !</h3>
                                     <p className="text-gray-300 dark:text-gray-700">
-                                        Merci de vous être abonné. Vous recevrez nos prochains articles par email.
+                                        Merci de vous être abonné. Vous recevrez mes prochains articles par email.
                                     </p>
                                 </div>
                             ) : subscribeStatus === 'error' ? (

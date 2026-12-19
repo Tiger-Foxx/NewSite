@@ -14,7 +14,7 @@ import {
 } from '@/types';
 import BlockRenderer from '@/components/article/BlockRenderer';
 import Lottie from 'lottie-react';
-import foxLoaderAnimation from '@/assets/lotties/fox-loader.json';
+import foxLoaderAnimation from '@/assets/lotties/fox-zen.json';
 
 // highlight.js theme (GitHub Dark)
 import 'highlight.js/styles/github-dark.css';
@@ -156,7 +156,7 @@ export const ArticleV2Page: React.FC = () => {
         return (
             <div className="flex justify-center items-center min-h-screen bg-white dark:bg-black">
                 <Helmet>
-                    <title>Chargement... - Fox Engineering</title>
+                    <title>Chargement... - Arthur Donfack (Fox)</title>
                     <meta name="robots" content="noindex" />
                 </Helmet>
                 <div className="fixed inset-0 flex flex-col items-center justify-center bg-white dark:bg-black z-50">
@@ -201,7 +201,7 @@ export const ArticleV2Page: React.FC = () => {
         return (
             <>
                 <Helmet>
-                    <title>Article non trouvé - Fox Engineering</title>
+                    <title>Article non trouvé - Arthur Donfack (Fox)</title>
                     <meta name="robots" content="noindex" />
                 </Helmet>
                 <div className="flex justify-center items-center min-h-screen bg-white dark:bg-black text-center">
@@ -223,8 +223,8 @@ export const ArticleV2Page: React.FC = () => {
     }
 
     // --- Meta ---
-    const postTitle = article ? `${article.titre} - Fox Engineering` : 'Article - Fox Engineering';
-    const metaDescription = article?.description || 'Lisez cet article détaillé sur Fox Engineering.';
+    const postTitle = article ? `${article.titre} - Arthur Donfack (Fox)` : 'Article - Arthur Donfack (Fox)';
+    const metaDescription = article?.description || 'Un article du blog d’Arthur Donfack.';
     const metaImage = article?.photo_cover_url || article?.photo_banner_url || `${siteUrl}/favicon.png`;
 
     const jsonLd = article ? {
@@ -239,12 +239,9 @@ export const ArticleV2Page: React.FC = () => {
             "url": "https://site.myfox.tech"
         }],
         "publisher": {
-            "@type": "Organization",
-            "name": "Fox Engineering",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://site.myfox.tech/favicon.png"
-            }
+            "@type": "Person",
+            "name": "Arthur Donfack",
+            "url": siteUrl
         },
         "description": metaDescription
     } : null;
@@ -262,7 +259,7 @@ export const ArticleV2Page: React.FC = () => {
                         <meta property="og:image" content={metaImage} />
                         <meta property="og:url" content={currentPageUrl} />
                         <meta property="og:type" content="article" />
-                        <meta property="og:site_name" content="Fox Engineering" />
+                        <meta property="og:site_name" content="Arthur Donfack (Fox)" />
                         {article.date && <meta property="article:published_time" content={new Date(article.date).toISOString()} />}
                         {article.auteur && <meta property="article:author" content={article.auteur} />}
                         {article.categorie && <meta property="article:section" content={article.categorie} />}
@@ -418,10 +415,10 @@ export const ArticleV2Page: React.FC = () => {
                                                 {article.auteur || 'Fox'}
                                             </h4>
                                             <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 font-mono">
-                                                {article.auteur_title || 'Computer Engineering Scientist'}
+                                                {!article.auteur || article.auteur.toLowerCase() === 'fox' ? 'Doctorant au LIX' : article.auteur_title}
                                             </p>
                                             <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
-                                                Passionné d'ingénierie informatique.
+                                                Je travaille sur l’IA appliquée aux réseaux.
                                             </p>
                                         </div>
                                     </div>

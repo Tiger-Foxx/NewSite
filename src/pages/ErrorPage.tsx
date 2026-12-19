@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const ErrorPage: React.FC = () => {
     React.useEffect(() => {
-        document.title = 'Page non trouvée - Fox Engineering';
+        document.title = 'Page non trouvée - Arthur Donfack (Fox)';
     }, []);
 
     return (

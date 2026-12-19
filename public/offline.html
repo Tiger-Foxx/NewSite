@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vous êtes hors ligne | Fox</title>
+    <script>
+        try {
+            document.documentElement.classList.toggle('dark', localStorage.getItem('fox-theme') === 'dark');
+        } catch { /* Default to light. */ }
+    </script>
     <style>
         :root {
             --color-background: #121212;
@@ -12,6 +17,14 @@
             --color-primary-light: #FF9E5E;
             --color-text: #E0E0E0;
             --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root:not(.dark) {
+            --color-background: #faf9f6;
+            --color-surface: #f0eee8;
+            --color-text: #161513;
+            --color-primary: #b94100;
+            --color-primary-light: #cb530e;
         }
 
         html, body {
