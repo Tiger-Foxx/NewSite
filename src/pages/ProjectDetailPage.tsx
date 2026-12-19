@@ -5,6 +5,7 @@ import { useApi } from '../hooks/useApi';
 import { Project } from '../types';
 import { Helmet } from 'react-helmet-async';
 import DOMPurify from 'dompurify';
+import { ProjectDetailSkeleton } from '../components/ui/Skeleton';
 
 export const ProjectDetailPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -86,16 +87,9 @@ export const ProjectDetailPage: React.FC = () => {
         }
     };
 
-    // Afficher le loader pendant le chargement
+    // Afficher le skeleton pendant le chargement
     if (projectLoading) {
-        return (
-            <div className="flex justify-center items-center min-h-screen bg-white dark:bg-black">
-                <div className="flex flex-col items-center">
-                    <div className="w-16 h-16 border-t-4 border-b-4 border-black dark:border-white rounded-full animate-spin"></div>
-                    <p className="mt-4 text-black dark:text-white">Chargement du projet...</p>
-                </div>
-            </div>
-        );
+        return <ProjectDetailSkeleton />;
     }
 
     // Gérer le cas où le projet n'est pas trouvé

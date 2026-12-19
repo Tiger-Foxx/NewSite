@@ -1,6 +1,6 @@
 import { ApiError, ApiResponse, PaginatedResponse } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://192.168.100.208:8000';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://foxnumerique.pythonanywhere.com').replace(/\/+$/, '');
 
 /**
  * Service d'API pour gérer les communications avec le backend

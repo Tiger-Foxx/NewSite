@@ -5,6 +5,7 @@ import { useCatalog, topics } from '../hooks/useCatalog';
 import { Project } from '../types';
 import { Research } from '../components/Home/Research';
 import { ProjectGrid } from '../components/ProjectGrid';
+import { ProjectGridSkeleton } from '../components/ui/Skeleton';
 
 export function ProjectsPage() {
     const [category, setCategory] = useState('');
@@ -45,13 +46,13 @@ export function ProjectsPage() {
             </div>
             {research && <Research onProjectsPage />}
             <div className="frame py-16">
-                {filtered.length > 0 && (
+                {(status === 'loading' || filtered.length > 0) && (
                     <div className="mb-10"><EngineeringTitle /></div>
                 )}
-                {status === 'loading' && <p role="status">Chargement des projets…</p>}
+                {status === 'loading' && <ProjectGridSkeleton count={6} list={list} />}
                 {status === 'error' && <button className="text-link cursor-pointer" onClick={retry}>Réessayer de charger les projets</button>}
                 {status === 'ready' && !research && !filtered.length && <p>Aucun projet pour cette recherche.</p>}
-                <ProjectGrid projects={filtered} list={list} />
+                {status === 'ready' && <ProjectGrid projects={filtered} list={list} />}
             </div>
         </main>
     );

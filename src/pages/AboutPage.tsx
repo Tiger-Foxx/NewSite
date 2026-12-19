@@ -67,7 +67,7 @@ export function AboutPage() {
                         Mais tu peux m’appeler Fox.
                     </p>
                     <div className="my-10 flex items-center gap-5">
-                        <img src="/logo-lIX.png" alt="LIX, École polytechnique" className="w-16 md:w-20 shrink-0 dark:bg-white dark:p-2 rounded-md" />
+                        <img src="/logo-lIX.png" alt="LIX, École polytechnique" className="w-16 md:w-20 shrink-0 dark:drop-shadow-[0_0_3px_rgba(255,255,255,0.55)]" />
                         <p className="text-lg md:text-xl lg:text-2xl tracking-tight max-w-lg">
                             Je suis doctorant au <strong>Laboratoire d’informatique de l’École polytechnique (LIX)</strong>. Ma thèse porte sur l’intelligence artificielle appliquée aux réseaux.
                         </p>

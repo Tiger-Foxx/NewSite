@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Posts } from '../components/Posts';
+import { PostsSkeleton } from '../components/ui/Skeleton';
 import { useCatalog, topics } from '../hooks/useCatalog';
 import { UnifiedPostItem } from '../types';
 
@@ -37,14 +38,16 @@ export function BlogPage() {
                         {[...categories].map(item => <option key={item}>{item}</option>)}
                     </select>
                 </div>
-                {status === 'loading' && <p role="status">Chargement des articles…</p>}
+                {status === 'loading' && <PostsSkeleton count={5} />}
                 {status === 'error' && <button className="text-link cursor-pointer" onClick={retry}>Réessayer de charger les articles</button>}
                 {status === 'ready' && !filtered.length && <p>Aucun article pour cette recherche.</p>}
-                <Posts posts={filtered} page={page}
-                    onPageChange={next => {
-                        setPage(next);
-                        window.scrollTo({ top: 0, behavior: 'instant' });
-                    }} />
+                {status === 'ready' && (
+                    <Posts posts={filtered} page={page}
+                        onPageChange={next => {
+                            setPage(next);
+                            window.scrollTo({ top: 0, behavior: 'instant' });
+                        }} />
+                )}
             </section>
         </main>
     );
