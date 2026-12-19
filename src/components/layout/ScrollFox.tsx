@@ -45,7 +45,7 @@ export function ScrollFox() {
     if (reduced) return null;
     return (
         <div className="fixed bottom-1 inset-x-2 pointer-events-none z-30" aria-hidden="true">
-            <div className="scroll-fox w-15 md:w-20 relative" ref={runner}>
+            <div className="scroll-fox w-24 md:w-32 relative" ref={runner}>
                 <svg viewBox="0 0 26 16" shapeRendering="crispEdges" fill="#ed5d10">
                     <g className="fox-tail">
                         <path d="M1 3h5v2h2v2h2v2h2v4H7v-1H5v-1H3V9H2V7H1Z" />
