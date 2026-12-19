@@ -63,7 +63,7 @@ export function OpenSourceTools() {
     const tools = expanded ? openSourceProductsData : openSourceProductsData.slice(0, 4);
 
     return (
-        <section className="frame section-space border-t border-current/15">
+        <section className="frame section-space">
             <div className="flex items-center flex-wrap justify-between gap-5 mb-10">
                 <div>
                     <h2 className="display">Open source<span className="accent">.</span></h2>
@@ -73,7 +73,7 @@ export function OpenSourceTools() {
             </div>
             <div id="outils">
                 {tools.map(tool => (
-                    <div className="flex items-center gap-6 py-6 border-t border-current/15" key={tool.name}>
+                    <div className="flex items-center gap-6 py-6" key={tool.name}>
                         <a className="flex-1 grid md:grid-cols-[1fr_2fr] items-center gap-2 group" href={tool.liveUrl}>
                             <h3 className="text-2xl lg:text-3xl tracking-tight font-semibold flex items-center gap-2">
                                 {tool.name} <ArrowUpRight className="accent group-hover:-translate-y-1 transition-transform" size={20} />

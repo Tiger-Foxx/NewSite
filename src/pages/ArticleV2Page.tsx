@@ -383,7 +383,7 @@ export const ArticleV2Page: React.FC = () => {
                                     </div>
 
                                     {/* Share bar */}
-                                    <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+                                    <div className="mt-12 pt-8">
                                         <h3 className="text-lg font-bold text-black dark:text-white mb-4">Partager cet article</h3>
                                         <div className="flex space-x-3">
                                             <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentPageUrl)}&text=${encodeURIComponent(article.titre)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300" aria-label="Twitter">
@@ -424,7 +424,7 @@ export const ArticleV2Page: React.FC = () => {
                                     </div>
 
                                     {/* ═══ Comments section ═══ */}
-                                    <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+                                    <div className="mt-16 pt-8">
                                         <h3 className="text-2xl font-bold text-black dark:text-white mb-8">
                                             Commentaires ({comments.length})
                                         </h3>

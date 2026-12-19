@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
                         <Link className="hover:text-orange-700 dark:hover:text-orange-400" to="/contact">M’écrire</Link>
                     </nav>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-current/20 pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-8">
                     <Link to="/"><img src="/logo-fox-light.png" alt="Fox, accueil" className="w-24 invert dark:invert-0" /></Link>
                     <small>© {currentYear} Arthur Donfack</small>
                 </div>

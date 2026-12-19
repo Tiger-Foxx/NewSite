@@ -278,7 +278,7 @@ export const ProjectDetailPage: React.FC = () => {
 
 
                                     {/* Liens du projet */}
-                                    <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 lg:px-0">
+                                    <div className="mt-12 pt-8 px-4 sm:px-6 lg:px-0">
                                         <h3 className="text-xl font-bold text-black dark:text-white mb-6">
                                             Liens du projet
                                         </h3>

@@ -17,7 +17,7 @@ export function Posts({ posts, page = 1, onPageChange }: PostsProps) {
         <>
             {visible.map(post => (
                 <Link key={`${post.article_type}-${post.id}`} to={post.article_type === 'v2' ? `/article/${post.slug}` : `/blog/${post.id}`}
-                    className="group flex gap-4 md:gap-10 items-center py-7 border-t border-current/15">
+                    className="group flex gap-4 md:gap-10 items-center py-7">
                     {post.photo_cover_url && (
                         <img loading="lazy" src={post.photo_cover_url} alt=""
                             className="w-1/4 md:w-1/5 aspect-square md:aspect-video rounded-lg object-cover bg-current/5"

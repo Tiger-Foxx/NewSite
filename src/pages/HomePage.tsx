@@ -27,7 +27,7 @@ export function HomePage() {
             <FeaturedProjects />
             <OpenSourceTools />
             <Expertise />
-            <section className="frame section-space border-t border-current/15">
+            <section className="frame section-space">
                 <div className="flex flex-wrap gap-5 justify-between items-center mb-10">
                     <h2 className="display">Le blog<span className="accent">.</span></h2>
                     <Link className="text-link" to="/blog">Tous les articles <ArrowUpRight size={18} /></Link>
