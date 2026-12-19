@@ -51,8 +51,7 @@ export function HeroSection() {
             <div className="hero-base">
                 <a href="https://github.com/Tiger-Foxx" className="text-link"><Github size={18} /> GitHub</a>
                 <a href="https://www.linkedin.com/in/arthur-pascal-montgomery-donfack-48b4a2311/" className="text-link"><Linkedin size={18} /> LinkedIn</a>
-                <span className="h-px bg-current opacity-15 flex-1" />
-                <button onClick={() => setPlaying(!enabled)} className="text-link cursor-pointer py-3"
+                <button onClick={() => setPlaying(!enabled)} className="ml-auto text-link cursor-pointer py-3"
                     aria-label={enabled ? 'Mettre les animations en pause' : 'Relancer les animations'}>
                     {enabled ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
                     <span className="hidden sm:inline">Fox is different</span>

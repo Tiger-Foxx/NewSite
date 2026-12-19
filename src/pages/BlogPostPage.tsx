@@ -386,13 +386,13 @@ export const BlogPostPage: React.FC = () => {
                                     )}
 
                                     {post.contenuConclusion && (
-                                        <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-800">
+                                        <div className="mt-8 pt-6">
                                             <h2 className="text-2xl font-bold text-black dark:text-white mb-4">Conclusion</h2>
                                             <div className="article-content prose dark:prose-invert lg:prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.contenuConclusion) }} />
                                         </div>
                                     )}
 
-                                    <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800">
+                                    <div className="mt-8 pt-8">
                                         <h3 className="text-lg font-bold text-black dark:text-white mb-4">Partager cet article</h3>
                                         <div className="flex space-x-4">
                                             <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentPageUrl)}&text=${encodeURIComponent(post.titre)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors" aria-label="Partager sur Twitter"><svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
@@ -402,7 +402,7 @@ export const BlogPostPage: React.FC = () => {
                                         </div>
                                     </div>
 
-                                    <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+                                    <div className="mt-12 pt-8">
                                         <h3 className="text-2xl font-bold text-black dark:text-white mb-8">
                                             Commentaires ({comments.length})
                                         </h3>

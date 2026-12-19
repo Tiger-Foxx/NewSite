@@ -94,10 +94,10 @@ export function AboutPage() {
                 </figure>
             </section>
             <Expertise />
-            <section className="frame section-space border-t border-current/15">
+            <section className="frame section-space">
                 <h2 className="display mb-10">Mon parcours<span className="accent">.</span></h2>
                 {milestones.map(milestone => (
-                    <article key={milestone.year} className="grid md:grid-cols-[1fr_2.5fr] gap-4 py-10 border-t border-current/15">
+                    <article key={milestone.year} className="grid md:grid-cols-[1fr_2.5fr] gap-4 py-10">
                         <p className="font-semibold opacity-70">{milestone.year}</p>
                         <div>
                             <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">{milestone.title}</h3>

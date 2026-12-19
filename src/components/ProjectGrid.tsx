@@ -5,7 +5,7 @@ import { Project } from '../types';
 
 export function ProjectGrid({ projects, list = false }: { projects: Project[]; list?: boolean }) {
     return (
-        <div className={list ? 'divide-y divide-current/15' : 'grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12'}>
+        <div className={list ? '' : 'grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12'}>
             {projects.map(project => (
                 <Link key={project.id} to={`/projects/${project.id}`}
                     className={list ? 'group flex gap-6 py-6 items-center' : 'group'}>

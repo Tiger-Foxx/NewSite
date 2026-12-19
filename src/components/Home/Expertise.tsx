@@ -10,11 +10,11 @@ const domains = [
 
 export function Expertise() {
     return (
-        <section id="expertise" className="frame section-space grid lg:grid-cols-2 gap-10 border-t border-current/15">
+        <section id="expertise" className="frame section-space grid lg:grid-cols-2 gap-10">
             <h2 className="display">Domaines<br />d’expertise<span className="accent">.</span></h2>
             <div>
                 {domains.map(([name, description]) => (
-                    <details key={name} className="group border-b border-current/15">
+                    <details key={name} className="group">
                         <summary className="py-5 flex items-center justify-between cursor-pointer text-xl md:text-3xl tracking-tight font-medium">
                             {name} <Plus className="transition-transform group-open:rotate-45 accent" />
                         </summary>
