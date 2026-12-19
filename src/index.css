@@ -249,27 +249,22 @@
         isolation: isolate;
         overflow: clip;
     }
-    .research::before, .research::after {
+    /* @ardatutkun — https://unsplash.com/photos/6UpLPi1pblw */
+    .research::before {
         content: "";
         position: absolute;
-        inset: 0;
+        inset: 0 0 0 14%;
         z-index: -1;
-        pointer-events: none;
-        --source: 72% 50%;
-        mask-image: radial-gradient(ellipse 42% 72% at var(--source), black, transparent);
+        background: url('./assets/images/geniws.webp') center 48% / cover;
+        mask-image: linear-gradient(90deg, transparent, #0002 32%, black 57%);
+        opacity: .46;
     }
-    .research::before {
-        background: radial-gradient(circle, #ff781824, transparent 57%) 72% 50% / 50% 100% no-repeat,
-                    radial-gradient(currentColor .8px, transparent 1px) 50% 50% / 15px 15px;
-        opacity: .18;
-    }
-    .research::after {
-        background: repeating-radial-gradient(circle at var(--source), transparent 0 52px, #ff791f30 53px, transparent 54px 58px);
-    }
+    .dark .research::before { opacity: .37; }
     @media (max-width: 767px) {
-        .research::before, .research::after {
-            --source: 50% 83%;
-            mask-image: radial-gradient(ellipse 85% 22% at var(--source), black, transparent);
+        .research::before {
+            inset: auto 0 0;
+            height: 48%;
+            mask-image: linear-gradient(transparent, black 50%);
         }
     }
     .wave-field {
