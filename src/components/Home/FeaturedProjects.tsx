@@ -4,10 +4,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { useApi } from '../../hooks/useApi';
 import { Project } from '../../types';
 import { ProjectGrid } from '../ProjectGrid';
+import { ProjectGridSkeleton } from '../ui/Skeleton';
 
 export function FeaturedProjects() {
-    const { data } = useApi<{ results: Project[] }>({ endpoint: '/api/projects/?featured=true&limit=6' });
-    if (!data?.results.length) return null;
+    const { data, loading } = useApi<{ results: Project[] }>({ endpoint: '/api/projects/?featured=true&limit=6' });
+    if (!loading && !data?.results.length) return null;
 
     return (
         <section id="projets" className="frame section-space scroll-mt-20">
@@ -15,7 +16,7 @@ export function FeaturedProjects() {
                 <EngineeringTitle />
                 <Link className="text-link" to="/projects">Tout voir <ArrowUpRight size={18} /></Link>
             </div>
-            <ProjectGrid projects={data.results} />
+            {loading ? <ProjectGridSkeleton count={6} /> : <ProjectGrid projects={data!.results} />}
         </section>
     );
 }
