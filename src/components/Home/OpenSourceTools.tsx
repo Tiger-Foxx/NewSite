@@ -65,7 +65,10 @@ export function OpenSourceTools() {
     return (
         <section className="frame section-space border-t border-current/15">
             <div className="flex items-center flex-wrap justify-between gap-5 mb-10">
-                <h2 className="display">Open source<span className="accent">.</span></h2>
+                <div>
+                    <h2 className="display">Open source<span className="accent">.</span></h2>
+                    <p className="aside-note">Le code est ouvert. Les issues aussi.</p>
+                </div>
                 <a className="text-link" href="https://github.com/Tiger-Foxx">Mon GitHub <ArrowUpRight size={18} /></a>
             </div>
             <div id="outils">

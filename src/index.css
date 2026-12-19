@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: "DM Sans Variable", sans-serif;
 }
@@ -7,6 +9,10 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        color-scheme: light;
+    }
+    html.dark {
+        color-scheme: dark;
     }
     body {
         @apply font-sans text-[#161513] dark:text-[#faf9f6] bg-white dark:bg-black antialiased;
@@ -84,6 +90,51 @@
         top: calc(50% - .21rem);
         left: -.85rem;
     }
+    /* @jack_scorner, https://unsplash.com/photos/BS-Uxe8wU5Y */
+    .woodland {
+        isolation: isolate;
+        position: relative;
+        overflow: clip;
+    }
+    .woodland::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url('./assets/images/forest.webp') center 40% / cover;
+        mask-image: linear-gradient(transparent 12%, #0003 37%, #000d 80%, #000b 100%);
+        opacity: .6;
+        filter: grayscale(1) sepia(.24);
+    }
+    .woodland::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(110deg, #faf9f6b8 24%, transparent 75%),
+                    radial-gradient(ellipse at 75% 48%, #ffe1b890 0%, transparent 48%);
+    }
+    .dark .woodland::before {
+        opacity: .95;
+        filter: none;
+        mask-image: linear-gradient(transparent 4%, #0006 44%, #000 90%);
+    }
+    .dark .woodland::after {
+        background: linear-gradient(110deg, #10100fd4 24%, transparent 85%),
+                    radial-gradient(ellipse at 75% 48%, #f9893024, transparent 40%);
+    }
+    .engineering-title {
+        font-size: clamp(2.2rem, 4.7vw, 4.7rem);
+        text-wrap: balance;
+    }
+    .aside-note {
+        font: 600 clamp(1.35rem, 2.2vw, 2.2rem)/1.1 Caveat, cursive;
+        color: #d65008;
+        transform: rotate(-4deg);
+        width: fit-content;
+        margin-block: 1rem;
+    }
+    .dark .aside-note, .dark .signature { color: #ff833e; }
     .hero {
         display: grid;
         min-height: 100svh;
@@ -97,34 +148,47 @@
         padding-block: clamp(1.75rem, 5svh, 4rem);
     }
     .intro h1 {
-        font-size: min(11vw, 11rem);
-        line-height: .86;
+        font-size: min(11.6vw, 11.6rem);
+        line-height: .9;
         font-weight: 760;
-        letter-spacing: -.065em;
+        letter-spacing: -.075em;
         margin-left: -.045em;
+        width: fit-content;
+        position: relative;
+    }
+    .hello {
+        display: block;
+        font-size: .46em;
+        margin: 0 0 .2em .04em;
+        letter-spacing: -.066em;
+        font-weight: 640;
     }
     .signature {
-        display: inline-block;
-        vertical-align: top;
-        color: #f36616;
-        font: 600 .295em/1 "Caveat", cursive;
-        letter-spacing: -.05em;
-        transform: rotate(-12deg) translate(.23em, .44em);
+        position: absolute;
+        top: 39%;
+        left: 99%;
+        color: #d65008;
+        font: 600 .29em/1 "Caveat", cursive;
+        letter-spacing: -.045em;
+        transform: rotate(-12deg);
         white-space: nowrap;
     }
     .intro p {
-        max-width: 23em;
-        text-wrap: balance;
-        font-size: clamp(1.05rem, 1.45vw, 1.5rem);
-        line-height: 1.55;
-        letter-spacing: -.025em;
-        margin: 2.3rem 0 2rem;
-        @apply text-stone-700 dark:text-stone-300;
+        max-width: 19em;
+        font-size: clamp(1.12rem, 1.65vw, 1.65rem);
+        line-height: 1.4;
+        letter-spacing: -.028em;
+        margin: 2rem 0;
+        @apply text-stone-800 dark:text-stone-100;
     }
-    .intro strong {
-        color: inherit;
-        font-weight: 750;
+    .tux {
+        display: inline-block;
+        vertical-align: -.2em;
+        width: 1.13em;
+        transition: transform .24s;
     }
+    .tux:hover { transform: rotate(12deg) scale(1.18); }
+    .dark .tux { filter: drop-shadow(0 0 2px #fff9); }
     .fox-stage {
         position: relative;
         display: grid;
@@ -150,8 +214,18 @@
     }
     .wave-field {
         width: 100%;
-        color: #ff8934;
-        mask-image: linear-gradient(90deg, transparent, black 18% 82%, transparent);
+        color: #ff701d;
+        mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+    }
+    .iris {
+        transform: translate(var(--look-x, 0), var(--look-y, 0));
+        transition: transform 160ms ease-out;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .wave-field:active .iris {
+            transform: scaleY(.08);
+            transform-origin: center;
+        }
     }
     @media (max-width: 1023px) {
         .frame { width: 89%; }
@@ -178,16 +252,19 @@
         .intro > div { justify-content: center; }
         .intro h1 {
             font-size: min(21vw, 7rem);
+            transform: translateX(-9%);
             text-align: left;
             width: fit-content;
             margin-inline: auto;
         }
-        .intro p { margin: 1.5rem auto; text-wrap: balance; }
+        .intro p { margin: 1.5rem auto; }
         .fox-stage {
             grid-row: 1;
             width: min(88vw, 39svh, 390px);
             margin: 0;
         }
+        .woodland::before { opacity: .46; }
+        .dark .woodland::before { opacity: .68; }
         .hero-base {
             gap: 1.2rem;
             width: 100%;

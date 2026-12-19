@@ -11,7 +11,7 @@ const milestones = [
     {
         year: 'Aujourd’hui',
         title: 'Doctorant au LIX',
-        description: 'Je poursuis ma thèse en IA appliquée aux réseaux. Avec mes collaborateurs du LIX, j’ai écrit un article sur la reconnaissance d’activités humaines à partir de signaux Wi‑Fi.'
+        description: 'Je poursuis ma thèse en IA appliquée aux réseaux. Avec mes collaborateurs du LIX, je travaille sur GENIWS, un projet de reconnaissance d’activités humaines à partir de signaux Wi‑Fi.'
     },
     {
         year: 'Août 2024 - Août 2025',

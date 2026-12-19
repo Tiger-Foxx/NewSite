@@ -12,7 +12,7 @@ export function ProjectsPage() {
     const { items: projects, status, retry } = useCatalog<Project>('/api/projects/');
 
     useEffect(() => {
-        document.title = 'Projets — Arthur Donfack (Fox)';
+        document.title = 'Travaux — Arthur Donfack (Fox)';
     }, []);
 
     const categories = new Set(['Recherche', ...projects.flatMap(project => topics(project.categorie))]);
@@ -28,7 +28,7 @@ export function ProjectsPage() {
     return (
         <main className="paper pt-20 md:pt-24 min-h-screen">
             <div className="frame py-12 md:py-16">
-                <h1 className="display">Mes projets<span className="accent">.</span></h1>
+                <h1 className="display">Mes travaux<span className="accent">.</span></h1>
                 <div className="flex flex-wrap items-center mt-10 gap-5">
                     <input type="search" aria-label="Rechercher un projet" placeholder="Rechercher un projet"
                         className="flex-1 min-w-44 border-b border-current/30 py-3" value={query} onChange={event => setQuery(event.target.value)} />
@@ -44,6 +44,9 @@ export function ProjectsPage() {
             </div>
             {research && <Research onProjectsPage />}
             <div className="frame py-16">
+                {filtered.length > 0 && (
+                    <h2 className="display engineering-title mb-10">Quelques projets d’ingénierie<span className="accent">.</span></h2>
+                )}
                 {status === 'loading' && <p role="status">Chargement des projets…</p>}
                 {status === 'error' && <button className="text-link cursor-pointer" onClick={retry}>Réessayer de charger les projets</button>}
                 {status === 'ready' && !research && !filtered.length && <p>Aucun projet pour cette recherche.</p>}

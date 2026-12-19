@@ -14,13 +14,15 @@ export function HomePage() {
     const { data } = useApi<{ results: UnifiedPostItem[] }>({ endpoint: '/api/all-posts/?limit=4' });
     const { hash } = useLocation();
     useEffect(() => {
-        document.title = 'Arthur Donfack (Fox) — Doctorant au LIX';
+        document.title = 'Arthur Donfack (Fox) — Ingénieur et doctorant-chercheur en informatique';
         if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     }, [hash]);
 
     return (
         <main className="paper">
-            <HeroSection />
+            <div className="woodland">
+                <HeroSection />
+            </div>
             <Research />
             <FeaturedProjects />
             <OpenSourceTools />

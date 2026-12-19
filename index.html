@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arthur Donfack (Fox) — Doctorant au LIX</title>
+  <title>Arthur Donfack (Fox) — Ingénieur et doctorant-chercheur en informatique</title>
   <meta name="description" content="Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icons/favicon.png">
   <link rel="canonical" href="https://site.myfox.tech" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#FF7B25" />
+  <meta name="theme-color" content="#faf9f6" />
+  <script>
+    // Apply the chosen palette before the first paint, even on a direct article link.
+    try {
+      if (localStorage.getItem('fox-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#10100f';
+      }
+    } catch { /* Storage is optional. */ }
+  </script>
 
   <!-- Meta tags pour réseaux sociaux -->
-  <meta property="og:title" content="Arthur Donfack (Fox) — Doctorant au LIX" />
+  <meta property="og:title" content="Arthur Donfack (Fox) — Ingénieur et doctorant-chercheur en informatique" />
   <meta property="og:description" content="Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog." />
   <meta property="og:image" content="/favicon.png" />
   <meta property="og:url" content="https://site.myfox.tech" />
@@ -20,7 +29,7 @@
   <meta property="og:site_name" content="Fox" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Arthur Donfack (Fox) — Doctorant au LIX" />
+  <meta name="twitter:title" content="Arthur Donfack (Fox) — Ingénieur et doctorant-chercheur en informatique" />
   <meta name="twitter:description" content="Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog." />
   <meta name="twitter:image" content="/favicon.png" />
 

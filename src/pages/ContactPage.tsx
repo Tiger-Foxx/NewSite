@@ -49,6 +49,7 @@ export function ContactPage() {
                     <p className="mt-7 max-w-md text-xl lg:text-2xl tracking-tight leading-snug">
                         Une question sur mes recherches, un retour sur un article ou un bout de code à me montrer ?
                     </p>
+                    <p className="aside-note">Promis, je lis même les pavés.</p>
                     {profile && (
                         <address className="mt-10 not-italic flex flex-col items-start gap-4">
                             <a className="text-link break-all" href={`mailto:${profile.email}`}>{profile.email}</a>

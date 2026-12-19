@@ -19,11 +19,11 @@ export default defineConfig({
         "robots.txt",
       ],
       manifest: {
-        name: "Arthur Donfack (Fox) — Doctorant au LIX",
+        name: "Arthur Donfack (Fox)",
         short_name: "Fox",
         description: "Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog.",
-        theme_color: "#000000",
-        background_color: "#ffffff",
+        theme_color: "#faf9f6",
+        background_color: "#faf9f6",
         display: "standalone",
         icons: [
           {

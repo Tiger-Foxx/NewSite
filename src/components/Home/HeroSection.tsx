@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin, Pause, Play } from 'lucide-r
 import { useInView, useReducedMotion } from 'framer-motion';
 import Lottie, { type LottieRefCurrentProps } from 'lottie-react';
 import foxZen from '../../assets/lotties/fox-zen.json';
+import tux from '../../assets/images/tux.png';
 import { Signal } from './Signal';
 
 export function HeroSection() {
@@ -23,11 +24,18 @@ export function HeroSection() {
     return (
         <section className="hero frame">
             <div className="intro">
-                <h1 aria-label="Arthur Donfack, alias Fox">Arthur<span className="signature">aka Fox</span><br />Donfack<span className="accent">.</span></h1>
-                <p>Je suis doctorant au <strong>LIX</strong>, à l’École&nbsp;polytechnique.
-                    Ma thèse porte sur l’IA appliquée aux réseaux.</p>
+                <h1>
+                    <span className="hello">Hey, moi c’est</span>
+                    Arthur<span className="accent">.</span>{' '}
+                    <span className="signature">aka Fox</span>
+                </h1>
+                <p>Ingénieur et doctorant‑chercheur en&nbsp;informatique&nbsp;
+                    <a href="https://commons.wikimedia.org/wiki/File:Tux.png" title="Tux, par Larry Ewing (lewing@isc.tamu.edu) avec GIMP">
+                        <img src={tux} alt="Tux, mascotte de Linux" className="tux" />
+                    </a>
+                </p>
                 <div className="flex items-center gap-6 sm:gap-9">
-                    <a className="action" href="#recherche">Mes recherches <ArrowDown size={18} /></a>
+                    <a className="action" href="#recherche">Mes travaux <ArrowDown size={18} /></a>
                     <Link to="/about" className="text-link">Qui suis-je ? <ArrowUpRight size={18} /></Link>
                 </div>
             </div>

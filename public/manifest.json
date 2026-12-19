@@ -1,11 +1,11 @@
 ﻿{
-  "name": "Arthur Donfack (Fox) — Doctorant au LIX",
+  "name": "Arthur Donfack (Fox)",
   "short_name": "Fox",
   "description": "Site personnel d’Arthur Donfack, doctorant au Laboratoire d’informatique de l’École polytechnique. Recherche en IA appliquée aux réseaux, Wi-Fi sensing, projets et blog.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#FF7B25",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
   "orientation": "portrait-primary",
   "icons": [
     {
